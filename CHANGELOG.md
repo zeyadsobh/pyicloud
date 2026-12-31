@@ -13,6 +13,8 @@ Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semve
 - Reminders list sections: `sections()`, `section_memberships()`,
   `create_section()` and `assign_sections()` on the Reminders service.
   Membership writes are merged and retried when the list changes underneath.
+- `RemindersService.sync_changes()` returns a `ReminderChangesResult` with
+  reminder changes, a cursor for the next sync, and optional changed hashtags.
 
 ### Changed
 
