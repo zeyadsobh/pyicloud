@@ -41,6 +41,8 @@ Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semve
 - Stop the Find My background monitor when the manager's initial devices read
   fails, so repeated setup attempts no longer leave unreachable monitor threads
   behind.
+- Reject invalid Reminders recurrence rule selectors on create and update
+  before sending CloudKit requests.
 
 ## [2026.12.6] - 2026-12-29
 
