@@ -8,6 +8,7 @@ from .models import (
     Reminder,
     ReminderChangeEvent,
     ReminderChangesResult,
+    ReminderDetails,
     RemindersList,
 )
 from .service import RemindersService
@@ -20,6 +21,7 @@ __all__ = [
     "Reminder",
     "ReminderChangeEvent",
     "ReminderChangesResult",
+    "ReminderDetails",
     "RemindersList",
     "validate_recurrence_rule",
 ]

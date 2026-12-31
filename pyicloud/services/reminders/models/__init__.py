@@ -21,7 +21,12 @@ from .domain import (
     URLAttachment,
     VehicleTrigger,
 )
-from .results import AlarmWithTrigger, ListRemindersResult, ReminderChangesResult
+from .results import (
+    AlarmWithTrigger,
+    ListRemindersResult,
+    ReminderChangesResult,
+    ReminderDetails,
+)
 
 __all__ = [
     "Alarm",
@@ -42,6 +47,7 @@ __all__ = [
     "Reminder",
     "ReminderChangeEvent",
     "ReminderChangesResult",
+    "ReminderDetails",
     "RemindersList",
     "URLAttachment",
     "UrgentPresentationAlarms",

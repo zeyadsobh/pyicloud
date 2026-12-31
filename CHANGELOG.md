@@ -15,6 +15,9 @@ Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semve
   Membership writes are merged and retried when the list changes underneath.
 - `RemindersService.sync_changes()` returns a `ReminderChangesResult` with
   reminder changes, a cursor for the next sync, and optional changed hashtags.
+- `RemindersService.get_details()` uses batched lookups to return a
+  `ReminderDetails` result with one reminder and its linked alarms, triggers,
+  hashtags, attachments, and recurrence rules.
 
 ### Changed
 
