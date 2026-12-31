@@ -1542,13 +1542,27 @@ class RemindersWriteAPI:
         nonce: float,
     ) -> None:
         """Write a reminder update together with its moved or deleted alarms."""
+        operations: list[CKModifyOperation] = []
         linked: list[tuple[Alarm | DateTrigger, str, dict[str, Any]]] = []
         for pair in date_alarms:
             trigger = cast(DateTrigger, pair.trigger)
             if alarm_time is None:
-                deleted = {"Deleted": {"value": 1, "type": "INT64"}}
-                linked.append((trigger, "AlarmTrigger", deleted))
-                linked.append((pair.alarm, "Alarm", deleted))
+                # iOS retains the old time if the alarm records are only
+                # soft-deleted. Remove the child before its parent.
+                for record, record_type in (
+                    (trigger, "AlarmTrigger"),
+                    (pair.alarm, "Alarm"),
+                ):
+                    operations.append(
+                        CKModifyOperation(
+                            operationType="forceDelete",
+                            record=CKWriteRecord(
+                                recordName=_as_record_name(record.id, record_type),
+                                recordType=record_type,
+                                recordChangeTag=record.record_change_tag,
+                            ),
+                        )
+                    )
                 continue
             linked.append((
                 pair.alarm,
@@ -1560,21 +1574,20 @@ class RemindersWriteAPI:
                 "AlarmTrigger",
                 {"DateComponentsData": _date_alarm_components(alarm_time)},
             ))
+        operations.extend(
+            CKModifyOperation(
+                operationType="update",
+                record=self._write_record(
+                    record_name=_as_record_name(record.id, record_type),
+                    record_type=record_type,
+                    record_change_tag=record.record_change_tag,
+                    fields=record_fields,
+                ),
+            )
+            for record, record_type, record_fields in linked
+        )
         modify_response = self._submit_reminder_update_with_alarms(
-            reminder,
-            fields,
-            [
-                CKModifyOperation(
-                    operationType="update",
-                    record=self._write_record(
-                        record_name=_as_record_name(record.id, record_type),
-                        record_type=record_type,
-                        record_change_tag=record.record_change_tag,
-                        fields=record_fields,
-                    ),
-                )
-                for record, record_type, record_fields in linked
-            ],
+            reminder, fields, operations
         )
         for record, record_type, _ in linked:
             record.record_change_tag = _response_record_change_tag(
