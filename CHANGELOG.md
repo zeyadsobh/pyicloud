@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog].
 
 Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semver.org/). Starting with the next release after `2.7.0`, versions will follow [CalVer](https://calver.org/) format (`YYYY.M.PATCH`).
 
-## [2026.12.7] - 2026-12-31
+## [Unreleased]
 
 ### Added
 
@@ -23,6 +23,15 @@ Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semve
 - Create, update, and soft-delete private reminder lists with `create_list()`,
   `update_list()`, and `delete_list()`.
 
+### Fixed
+
+- Clear the old alert time in Apple Reminders when a timed reminder's due date
+  is removed or made all-day, without removing location or vehicle alarms.
+- Reject invalid Reminders recurrence rule selectors on create and update
+  before sending CloudKit requests.
+
+## [2026.12.7] - 2026-12-31
+
 ### Changed
 
 - `icloud drive download` preserves existing local files by default. Use
@@ -30,8 +39,6 @@ Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semve
 
 ### Fixed
 
-- Clear the old alert time in Apple Reminders when a timed reminder's due date
-  is removed or made all-day, without removing location or vehicle alarms.
 - Treat successful Drive download responses as opaque file data instead of
   parsing JSON file contents as iCloud service errors or prematurely consuming
   streamed bodies. Preserve HTTP error handling and pass the supplied timeout
@@ -50,8 +57,6 @@ Releases from `2.0.0b6` up to `2.7.0` follow [Semantic Versioning](https://semve
 - Stop the Find My background monitor when the manager's initial devices read
   fails, so repeated setup attempts no longer leave unreachable monitor threads
   behind.
-- Reject invalid Reminders recurrence rule selectors on create and update
-  before sending CloudKit requests.
 
 ## [2026.12.6] - 2026-12-29
 
